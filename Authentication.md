@@ -1,4 +1,3 @@
-# Authentication
 In order to authenticate with the API, we use JSON webtokens. For authentication we have 2 functions. One to register a user and one to authenticate to the API. 
 
 The backend knows several `user roles` in order to identify what a user has access to. These roles are the following
@@ -22,7 +21,11 @@ URL
 ```
 API_URL/api/users/register
 ```
-DATA
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+```
+BODY
 
 | Key| Value| Type | OPTIONAL |
 | ------------- |:-------------:| :-----:|----:|
@@ -88,9 +91,37 @@ URL
 ```
 API_URL/api/users/authenticate
 ```
-DATA
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+```
+BODY
 
 | Key| Value| Type | OPTIONAL |
 | ------------- |:-------------:| :-----:|----:|
 | username      | exampleusername|string|NO|
 | password | examplepassword|string|NO|
+
+### Data returned
+
+When a user is successfully authenticated:
+```
+{
+    "success": true,
+    "token": TOKEN_RETURNED_HERE_IN_STRING_FORMAT
+}
+```
+When a user enters the wrong credentials:
+```
+{
+    "success": false,
+    "message": "Username and password do not match"}
+}
+```
+When a something goes wrong:
+```
+{
+    "success": false,
+    "message": "Failed to authenticate user"}
+}
+```
