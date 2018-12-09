@@ -139,3 +139,51 @@ When something goes wrong:
     "message": "Failed to assign you to this event!"
 }
 ```
+
+## Delete a user from a event
+
+METHOD
+```
+DELETE
+```
+URL
+```
+API_URL/api/events/userevent
+```
+HEADERS
+```
+x-access-token: YOUR_JWT_TOKEN_IN_STRING_FORMAT
+```
+
+### Data returned
+
+When everything goes right:
+```
+{
+    "success": true,
+    "message": "Successfully removed from the event"
+}
+```
+No token provided:
+```
+{
+    "success": false,
+    "auth": false,
+    "message": "No token provided."
+}
+```
+Failed to authenticate:
+```
+{
+    "success": false,
+    "auth": false,
+    "message": "Failed to authenticate token."
+}
+```
+When something goes wrong:
+```
+{
+    "success": true,
+    "message": "Failed to remove from the event"
+}
+```
