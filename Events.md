@@ -48,7 +48,10 @@ URL
 ```
 API_URL/api/events
 ```
-
+HEADERS
+```
+x-access-token: YOUR_JWT_TOKEN_IN_STRING_FORMAT
+```
 ### Data returned
 
 When everything goes right:
