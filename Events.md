@@ -187,3 +187,81 @@ When something goes wrong:
     "message": "Failed to remove from the event"
 }
 ```
+
+## Add a new event
+
+METHOD
+```
+POST
+```
+URL
+```
+API_URL/api/events/add
+```
+
+### Data returned
+
+When everything goes right:
+```
+{
+        "fieldCount": 0,
+        "affectedRows": 1,
+        "insertId": 42,
+        "serverStatus": 2,
+        "warningCount": 0,
+        "message": "",
+        "protocol41": true,
+        "changedRows": 0
+}
+```
+When something goes wrong:
+```
+{
+    "code": "ER_BAD_NULL_ERROR",
+    "errno": 1048,
+    "sqlMessage": "Column 'title' cannot be null",
+    "sqlState": "23000",
+    "index": 0,
+    "sql": "INSERT INTO events SET `title` = NULL, `description` = NULL, `start` = NULL, `end` = NULL"
+}
+```
+
+## Delete a event
+
+METHOD
+```
+DELETE
+```
+URL
+```
+API_URL/api/events/delete
+```
+
+### Data returned
+
+When everything goes right:
+```
+{
+        "fieldCount": 0,
+        "affectedRows": 1,
+        "insertId": 42,
+        "serverStatus": 2,
+        "warningCount": 0,
+        "message": "",
+        "protocol41": true,
+        "changedRows": 0
+}
+```
+When something goes wrong:
+```
+{
+    "fieldCount": 0,
+    "affectedRows": 0,
+    "insertId": 0,
+    "serverStatus": 2,
+    "warningCount": 0,
+    "message": "",
+    "protocol41": true,
+    "changedRows": 0
+}
+```
