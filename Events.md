@@ -38,7 +38,7 @@ When something goes wrong:
 }
 ```
 
-## Getting a list of all events
+## Getting a list of all events when authenticated
 
 METHOD
 ```
