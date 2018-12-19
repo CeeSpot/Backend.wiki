@@ -198,8 +198,8 @@ URL
 ```
 API_URL/api/events/add
 ```
-
 BODY
+
 | Key| Value| Type | OPTIONAL |
 | ------------- |:-------------:| :-----:|----:|
 | title| Test event | string| NO |
