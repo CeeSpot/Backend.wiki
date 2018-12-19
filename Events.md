@@ -265,3 +265,36 @@ When something goes wrong:
     "changedRows": 0
 }
 ```
+
+## Update
+To register a `GUEST` user, use the following settings
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/users/register
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+```
+BODY
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| title| Test event | string| NO |
+| description| Lorem ....|string|Yes|
+| start| 2018-12-07 14:01:00 |Datetime|NO|
+| end| 2018-12-08 14:01:00 |Datetime |NO|
+| small_description| Lorem .... |string|YES|
+| location_name | Ceespot|string|NO|
+| location_street | FooBarStreet|string|NO|
+| location_postalcode | 1234 AB|string|NO|
+| location_number | 5|string|NO|
+| location_city| Enschede |string|NO|
+| id| 0|int|NO|
+
+### Data returned
