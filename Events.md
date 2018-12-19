@@ -199,6 +199,21 @@ URL
 API_URL/api/events/add
 ```
 
+BODY
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| title| Test event | string| NO |
+| description| Lorem ....|string|YES|
+| start| 2018-12-07 14:01:00 |Datetime|NO|
+| end| 2018-12-08 14:01:00 |Datetime |NO|
+| small_description| Lorem .... |string|YES|
+| location_name | Ceespot|string|NO|
+| location_street | FooBarStreet|string|NO|
+| location_postalcode | 1234 AB|string|NO|
+| location_number | 5|string|NO|
+| location_city| Enschede |string|NO|
+| id| 4|int|NO|
+
 ### Data returned
 
 When everything goes right:
@@ -266,8 +281,7 @@ When something goes wrong:
 }
 ```
 
-## Update
-To register a `GUEST` user, use the following settings
+## Update Event
 
 Method
 ```
@@ -275,7 +289,7 @@ PUT
 ```
 URL
 ```
-API_URL/api/users/register
+API_URL/api/events/update
 ```
 Headers
 ```
@@ -286,7 +300,7 @@ BODY
 | Key| Value| Type | OPTIONAL |
 | ------------- |:-------------:| :-----:|----:|
 | title| Test event | string| NO |
-| description| Lorem ....|string|Yes|
+| description| Lorem ....|string|YES|
 | start| 2018-12-07 14:01:00 |Datetime|NO|
 | end| 2018-12-08 14:01:00 |Datetime |NO|
 | small_description| Lorem .... |string|YES|
@@ -295,6 +309,20 @@ BODY
 | location_postalcode | 1234 AB|string|NO|
 | location_number | 5|string|NO|
 | location_city| Enschede |string|NO|
-| id| 0|int|NO|
+| id| 4|int|NO|
 
 ### Data returned
+When a event is successfully updated:
+```
+{
+    "success": true,
+    "message": "Successfully updated event."
+}
+```
+When anything else goes wrong
+```
+{
+    "success": false,
+    "message": "Failed to update event."
+}
+```
