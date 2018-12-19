@@ -326,3 +326,55 @@ When anything else goes wrong
     "message": "Failed to update event."
 }
 ```
+
+## Getting a list of one event
+
+METHOD
+```
+GET
+```
+URL
+```
+API_URL/api/event/:event_id
+```
+
+### Data returned
+
+When everything goes right:
+```
+{
+    "success": true,
+    "message": {
+        "id": 11,
+        "title": "Mijn event2",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc a imperdiet nunc, in viverra sapien. Duis vestibulum erat sit amet lobortis finibus. Etiam tristique arcu quis mauris commodo, id malesuada lorem dictum. Suspendisse eget orci ipsum. Nullam nec bibendum erat, at posuere mi. Cras blandit suscipit vestibulum.Nunc a imperdiet nunc, in viverra sapien. Duis vestibulum erat sit amet lobortis finibus.",
+        "small_description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.",
+        "start": "2018-12-11T12:00:00.000Z",
+        "end": "2018-12-11T13:00:00.000Z",
+        "picture": null,
+        "location_name": "The cee spot",
+        "show_attendees": 1,
+        "location_street": "Lange straatnaam",
+        "location_number": "121",
+        "location_number_suffix": "",
+        "location_postalcode": "7216JK",
+        "location_city": "Enschede",
+        "participants": [
+            {
+                "username": "hubert",
+                "id": 17,
+                "first_name": "Hubert",
+                "insertions": "",
+                "last_name": "Nijmeijer"
+            }
+        ]
+    }
+}
+```
+When something goes wrong:
+```
+{
+    "success": false,
+    "message": "Failed to get event"
+}
+```
