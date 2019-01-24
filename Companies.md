@@ -264,12 +264,21 @@ Body
 
 |Key|Value|Type|OPTIONAL|
 |-------------|:-------------:|:-----:|----:|
+|id|YOUR_ACCOUNT_ID|integer|NO|
+|username|cee|integer|NO|
 |email|example@me.com|string|YES|
 |Name|Ceespot|string|YES|
 |Country|Venezuela|string|YES|
 |City|Caracas|string|YES|
 |Address|Calle Del Topo 75|string|YES|
 |Zipcode|7127123|string|YES|
+
+Send it as
+```
+company: {
+    body
+}
+```
 
 ### Data returned
 
