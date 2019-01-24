@@ -1,9 +1,8 @@
-## Register
-To register a `GUEST` user, use the following settings
+## Get settings
 
 Method
 ```
-POST
+GET
 ```
 URL
 ```
@@ -31,6 +30,56 @@ When data gets returned
             "is_on": 1
         }
     ],
+    "authorised": true
+}
+```
+
+***
+
+## Update blog settings
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/settings/toggleblog
+```
+
+### Data returned
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+When blogs get failed to updated
+```
+{
+    "success": true,
+    "data": "Failed to toggle blog.",
+    "authorised": true
+}
+```
+When blogs get updated correctly
+```
+{
+    "success": true,
+    "data": "Successfully toggled blog active.",
     "authorised": true
 }
 ```
