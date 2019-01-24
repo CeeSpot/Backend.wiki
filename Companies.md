@@ -1,0 +1,130 @@
+## Get companies
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/companies
+```
+
+### Data returned
+
+Failing to get companies
+```
+{
+    "success": false,
+    "data": "Failed to get companies"
+}
+```
+Got companies
+```
+{
+    "success": true,
+    "data": [
+        {
+            "id": 0,
+            "name": "The CeeSpot",
+            "email": "s.klarenbeek@hotmail.com",
+            "phone": "0611333548",
+            "username": null,
+            "address": null,
+            "zipcode": null,
+            "city": null,
+            "country": null,
+            "company_resource_roles": 1500,
+            "description": null,
+            "website": null
+        },
+        {
+            etc
+        }
+    ]
+}
+```
+
+***
+
+## Get company by id
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/companies/company/:company_id
+```
+
+### Data returned
+
+Failed to get company
+```
+{
+    "success": false,
+    "data": "Failed to get company"
+}
+```
+Failed to get company employees
+```
+{
+    "success": false,
+    "data": "Failed to get employees for this company"
+}
+```
+Failed to get company tags
+```
+{
+    "success": false,
+    "data": "Failed to get tags for this company"
+}
+```
+Got company
+```
+{
+    "success": true,
+    "company": {
+        "id": 1,
+        "name": "CeeSpot",
+        "email": "thaman663@gmail.com",
+        "phone": "546356343564",
+        "address": "vretb",
+        "zipcode": "bretb",
+        "city": "bgtbe",
+        "country": "bgrtgertbr",
+        "company_resource_roles": 1500,
+        "description": "rtwegertrtgrtgrtvrsv",
+        "website": null,
+        "users": [
+            {
+                "id": 24,
+                "name": "Admin Admin",
+                "role": "ergrgefd"
+            }
+        ],
+        "social_media_sites": [
+            {
+                "social_media_id": 5,
+                "resource_id": 1,
+                "url": "fief",
+                "site": "github"
+            },
+            {
+                "social_media_id": 6,
+                "resource_id": 1,
+                "url": "fief",
+                "site": "medium"
+            },
+            {
+                "social_media_id": 4,
+                "resource_id": 1,
+                "url": "sdafsa",
+                "site": "linkedin"
+            }
+        ],
+        "tags": []
+    },
+    "type": 2
+}
+```
