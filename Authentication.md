@@ -154,7 +154,11 @@ POST
 ```
 URL
 ```
-API_URL/api/users/authenticate
+API_URL/api/auth/authenticate/:type
+```
+Params:
+```
+type: User is 1, Company is 2
 ```
 Headers
 ```
@@ -169,24 +173,24 @@ BODY
 
 ### Data returned
 
-When a user is successfully authenticated:
+When a user/company is successfully authenticated:
 ```
 {
     "success": true,
     "token": TOKEN_RETURNED_HERE_IN_STRING_FORMAT
 }
 ```
-When a user enters the wrong credentials:
+When a user/company enters the wrong credentials:
 ```
 {
     "success": false,
-    "message": "Username and password do not match"}
+    "data": "Username and password do not match"}
 }
 ```
 When a something goes wrong:
 ```
 {
     "success": false,
-    "message": "Failed to authenticate user"}
+    "data": "Failed to authenticate user"}
 }
 ```
