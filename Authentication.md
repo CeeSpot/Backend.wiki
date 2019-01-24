@@ -68,6 +68,7 @@ When anything else goes wrong
     "data": "Failed to insert user"
 }
 ```
+
 ***
 
 ## Register a company account
@@ -238,6 +239,7 @@ When a user/company is logged in
     "authorised": true
 }
 ```
+
 ***
 
 ## Check if an admin is logged in (in the backend)
@@ -292,6 +294,8 @@ When an admin is not logged in
     "authorised": false
 }
 ```
+
+***
 
 ## Check if you can book a space
 
@@ -354,6 +358,8 @@ When a user can't book a space
 }
 ```
 
+***
+
 ## Check if you can book an event
 
 Method
@@ -415,6 +421,7 @@ When a user can't book an event
 }
 ```
 
+***
 
 ## Check if you can make a company page
 
