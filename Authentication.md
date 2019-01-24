@@ -3,6 +3,7 @@ In order to authenticate with the API, we use JSON webtokens. For authentication
 The backend knows several `user roles` in order to identify what a user has access to. These roles are the following
 
 * GUEST user
+* COMPANY
 * FELLOW
 * PARTNER
 * STANDARD user
@@ -35,10 +36,6 @@ BODY
 | firstname| Foo|string|NO|
 | insertions| x|string|YES|
 | lastname| Bar|string|NO|
-| address| FooBarStreet|string|YES|
-| zipcode| 1234 AB|string|YES|
-| city| San Francisco|string|YES|
-| country| Greenland|string|YES|
 | company_id| 0|int|YES|
 
 ### Data returned
@@ -64,13 +61,6 @@ When a user can't be assigned to a role
     "message": "Failed to assign a user to a user role"
 }
 ```
-When a user can't be assigned to a company
-```
-{
-    "success": false,
-    "message": "Failed to assign you to a company"
-}
-```
 When anything else goes wrong
 ```
 {
@@ -78,6 +68,36 @@ When anything else goes wrong
     "message": "Failed to insert user"
 }
 ```
+***
+
+## Register a company account
+
+Method
+```
+POST
+```
+URL
+```
+API_URL/api/companies/register
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Prerequesite
+```
+Your logged in user must be at least of type FELLOW, PARTNER, VERIFIED or ADMIN
+```
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| email      | example@me.com | string| NO |
+| username      | exampleusername|string|NO|
+| password | examplepassword|string|NO|
+| Name| Ceespot|string|NO|
+
 ***
 
 ## Authentication
