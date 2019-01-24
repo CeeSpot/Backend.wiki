@@ -261,14 +261,14 @@ Content-Type: application/x-www-form-urlencoded
 x-access-token: YOUR_JSON_WEBTOKEN
 ```
 Body
-| Key| Value| Type | OPTIONAL |
-| ------------- |:-------------:| :-----:|----:|
-| email      | example@me.com | string| YES|
-| Name| Ceespot|string|YES|
-| Country| Venezuela|string|YES|
-| City| Caracas|string|YES|
-| Address| Calle Del Topo 75|string|YES|
-| Zipcode| 7127123 |string|YES|
+|Key|Value|Type|OPTIONAL|
+|-------------|:-------------:|:-----:|----:|
+|email|example@me.com|string|YES|
+|Name|Ceespot|string|YES|
+|Country|Venezuela|string|YES|
+|City|Caracas|string|YES|
+|Address|Calle Del Topo 75|string|YES|
+|Zipcode|7127123|string|YES|
 
 ### Data returned
 
