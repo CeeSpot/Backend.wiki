@@ -128,3 +128,113 @@ Got company
     "type": 2
 }
 ```
+
+***
+
+## Get logged in company
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/companies/me
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Failed to get company tags
+```
+{
+    "success": false,
+    "data": "Failed to get company tags"
+}
+```
+Got profile
+```
+{
+    "success": true,
+    "company": {
+        "id": 1,
+        "name": "CeeSpot",
+        "email": "thaman663@gmail.com",
+        "phone": "546356343564",
+        "username": "ceespot",
+        "address": "vretb",
+        "zipcode": "bretb",
+        "city": "bgtbe",
+        "country": "bgrtgertbr",
+        "company_resource_roles": 1500,
+        "description": "rtwegertrtgrtgrtvrsv",
+        "website": null,
+        "iat": 1548348276,
+        "exp": 1548434676,
+        "isCompany": true,
+        "tags": [],
+        "social_media_sites": [
+            {
+                "social_media_id": 5,
+                "resource_id": 1,
+                "url": "fief",
+                "site": "github"
+            },
+            {
+                "social_media_id": 6,
+                "resource_id": 1,
+                "url": "fief",
+                "site": "medium"
+            },
+            {
+                "social_media_id": 4,
+                "resource_id": 1,
+                "url": "sdafsa",
+                "site": "linkedin"
+            }
+        ]
+    },
+    "sites": [
+        {
+            "id": 1,
+            "site": "twitter"
+        },
+        {
+            "id": 2,
+            "site": "facebook"
+        },
+        {
+            "id": 3,
+            "site": "instagram"
+        },
+        {
+            "id": 4,
+            "site": "linkedin"
+        },
+        {
+            "id": 5,
+            "site": "github"
+        },
+        {
+            "id": 6,
+            "site": "medium"
+        }
+    ],
+    "type": 2
+}
+```
