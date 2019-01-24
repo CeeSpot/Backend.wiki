@@ -12,6 +12,9 @@ Headers
 ```
 Content-Type: application/x-www-form-urlencoded
 ```
+
+### Data returned
+
 Failing to get blogs
 ```
 {
@@ -56,3 +59,51 @@ Get blogs
 
 ***
 
+## Get blogs
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/blogs
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+```
+
+### Data returned
+
+Failing to get blogs tags
+```
+{
+    "success": false,
+    "data": "Failed to get blogs tags"
+}
+```
+Get blogs tags
+```
+{
+    "success": true,
+    "data": [
+        {
+            "id": 2,
+            "description": "Lifestyle"
+        },
+        {
+            "id": 3,
+            "description": "Work"
+        },
+        {
+            "id": 4,
+            "description": "Science"
+        },
+        {
+            "id": 5,
+            "description": "Startups"
+        }
+    ]
+}
+```
