@@ -157,7 +157,6 @@ URL
 ```
 API_URL/api/auth/authenticate/:type
 ```
-Params:
 ```
 type: User is 1, Company is 2
 ```
@@ -208,7 +207,6 @@ URL
 ```
 API_URL/api/auth/changepassword/:type
 ```
-Params:
 ```
 type: User is 1, Company is 2
 ```
