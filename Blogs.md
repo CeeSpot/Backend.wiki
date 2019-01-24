@@ -248,7 +248,7 @@ Added blog
 
 Method
 ```
-DELETE
+PUT
 ```
 URL
 ```
@@ -320,6 +320,75 @@ Updated blog
 {
     "success": true,
     "data": "Successfully updated blog",
+    "authorised": true
+}
+```
+***
+
+## Delete blog
+
+Method
+```
+DELETE
+```
+URL
+```
+API_URL/api/blogs/delete
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Prerequesite
+```
+Your logged in user must be at least of type ADMIN
+```
+
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| id| blog_id|integer|NO|
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to delete blog
+```
+{
+    "success": false,
+    "data": "Failed to delete blog",
+    "authorised": true
+}
+```
+Deleted blog
+```
+{
+    "success": true,
+    "data": "Successfully deleted blog",
     "authorised": true
 }
 ```
