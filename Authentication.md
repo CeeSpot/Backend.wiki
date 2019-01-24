@@ -188,11 +188,98 @@ When a user/company enters the wrong credentials:
     "data": "Username and password do not match"
 }
 ```
-When a something goes wrong:
+When something goes wrong:
 ```
 {
     "success": false,
     "data": "Failed to authenticate user"
+}
+```
+
+***
+
+## Change company/user password
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/auth/changepassword/:type
+```
+Params:
+```
+type: User is 1, Company is 2
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| password | examplepassword|string|NO|
+| newPassword| newExamplePassword|string|NO|
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Query to find users/companies failed
+```
+{
+    "success": false,
+    "data": "Failed to authenticate user/company"
+}
+```
+User/company doesnt exist
+```
+{
+    "success": false,
+    "data": "Username and password do not match"
+}
+```
+Error occured during password checked
+```
+{
+    "success": true,
+    "data": ERROR_THAT_HAPPENED
+}
+```
+Original password is incorrect
+```
+{
+    "success": true,
+    "data": "Original password is incorrect"
+}
+```
+Password succesfully updated when logged in yourself (new token generation)
+```
+{
+    "success": true,
+    "token": NEW_API_TOKEN
+}
+```
+Password updated as an admin
+```
+{
+    "success": true,
+    "data": "Successfully updated this user's/company's information"
 }
 ```
 
