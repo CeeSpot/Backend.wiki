@@ -184,14 +184,14 @@ When a user/company enters the wrong credentials:
 ```
 {
     "success": false,
-    "data": "Username and password do not match"}
+    "data": "Username and password do not match"
 }
 ```
 When a something goes wrong:
 ```
 {
     "success": false,
-    "data": "Failed to authenticate user"}
+    "data": "Failed to authenticate user"
 }
 ```
 
@@ -235,7 +235,7 @@ When a user/company is logged in
 ```
 {
     "success": false,
-    "authorised": true}
+    "authorised": true
 }
 ```
 ***
@@ -282,14 +282,14 @@ When an admin is logged in
 ```
 {
     "success": false,
-    "authorised": true}
+    "authorised": true
 }
 ```
 When an admin is not logged in
 ```
 {
     "success": false,
-    "authorised": false}
+    "authorised": false
 }
 ```
 
@@ -348,8 +348,8 @@ When a user can't book a space
 ```
 {
     "success": false,
-    "authorised": false                    
-    "allowed": false,,
+    "authorised": false,                    
+    "allowed": false,
     "noconfirm": false
 }
 ```
