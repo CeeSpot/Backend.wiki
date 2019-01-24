@@ -1,4 +1,4 @@
-In order to authenticate with the API, we use JSON webtokens. For authentication we have 2 functions. One to register a user and one to authenticate to the API. 
+In order to authenticate with the API, we use JSON webtokens.
 
 The backend knows several `user roles` in order to identify what a user has access to. These roles are the following
 
@@ -192,5 +192,278 @@ When a something goes wrong:
 {
     "success": false,
     "data": "Failed to authenticate user"}
+}
+```
+
+***
+
+## Check if someone is logged in (in the backend)
+To check if someone is logged in
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/auth/users/isLoggedIn
+```
+Headers
+```
+x-access-token: YOUR_API_TOKEN
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+When a user/company is logged in
+```
+{
+    "success": false,
+    "authorised": true}
+}
+```
+***
+
+## Check if an admin is logged in (in the backend)
+To check if an admin is logged in
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/auth/users/isAdmin
+```
+Headers
+```
+x-access-token: YOUR_API_TOKEN
+```
+Prerequesite
+```
+Your logged in user must be at least of type ADMIN
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+When an admin is logged in
+```
+{
+    "success": false,
+    "authorised": true}
+}
+```
+When an admin is not logged in
+```
+{
+    "success": false,
+    "authorised": false}
+}
+```
+
+## Check if you can book a space
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/auth/bookings/spaces/noconfirm
+```
+Headers
+```
+x-access-token: YOUR_API_TOKEN
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+When a user can book a space without confirmation
+```
+{
+    "success": false,
+    "authorised": true,
+    "allowed": true,
+    "noconfirm": true
+}
+```
+When a user can book a space with confirmation
+```
+{
+    "success": false,
+    "authorised": true,                
+    "allowed": true,
+    "noconfirm": false
+}
+```
+When a user can't book a space
+```
+{
+    "success": false,
+    "authorised": false                    
+    "allowed": false,,
+    "noconfirm": false
+}
+```
+
+## Check if you can book an event
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/auth/bookings/events/noconfirm
+```
+Headers
+```
+x-access-token: YOUR_API_TOKEN
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+When a user can book an event without confirmation
+```
+{
+    "success": false,
+    "authorised": true,
+    "allowed": true,
+    "noconfirm": true
+}
+```
+When a user can book an event with confirmation
+```
+{
+    "success": true,
+    "authorised": true,                
+    "allowed": true,
+    "noconfirm": false
+}
+```
+When a user can't book an event
+```
+{
+    "success": false,
+    "authorised": false,                    
+    "allowed": false,
+    "noconfirm": false
+}
+```
+
+
+## Check if you can make a company page
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/auth/companies/cancreateaccount
+```
+Headers
+```
+x-access-token: YOUR_API_TOKEN
+```
+Prerequesite
+```
+Your logged in user must be at least of type FELLOW, PARTNER, VERIFIED or ADMIN
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+When a user can make a company page
+```
+{
+    "success": false,
+    "authorised": true
+}
+```
+When a user can't make a company page
+```
+{
+    "success": true,
+    "authorised": true
 }
 ```
