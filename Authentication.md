@@ -44,28 +44,28 @@ When a user is successfully registered:
 ```
 {
     "success": true,
-    "message": "Successfully created your account"
+    "data": "Successfully created your account"
 }
 ```
 When a username already exists:
 ```
 {
     "success": false,
-    "message": "Username already exists"
+    "data": "Username already exists"
 }
 ```
 When a user can't be assigned to a role
 ```
 {
     "success": false,
-    "message": "Failed to assign a user to a user role"
+    "data": "Failed to assign a user to a user role"
 }
 ```
 When anything else goes wrong
 ```
 {
     "success": false,
-    "message": "Failed to insert user"
+    "data": "Failed to insert user"
 }
 ```
 ***
@@ -97,6 +97,51 @@ Body
 | username      | exampleusername|string|NO|
 | password | examplepassword|string|NO|
 | Name| Ceespot|string|NO|
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Company username already exists
+```
+{
+    "success": false,
+    "data": "Company username already exists"
+}
+```
+Company inserted correctly
+```
+{
+    "success": true,
+    "data": "Successfully added your company account"
+}
+```
+Anything else goes wrong
+```
+{
+    "success": true,
+    "data": "Something went wrong"
+}
+```
 
 ***
 
