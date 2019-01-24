@@ -8,10 +8,6 @@ URL
 ```
 API_URL/api/blogs
 ```
-Headers
-```
-Content-Type: application/x-www-form-urlencoded
-```
 
 ### Data returned
 
@@ -67,11 +63,7 @@ GET
 ```
 URL
 ```
-API_URL/api/blogs
-```
-Headers
-```
-Content-Type: application/x-www-form-urlencoded
+API_URL/api/blogs/tags
 ```
 
 ### Data returned
