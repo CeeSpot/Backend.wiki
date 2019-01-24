@@ -46,6 +46,16 @@ URL
 ```
 API_URL/api/settings/toggleblog
 ```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+BODY
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| is_on| 1 or 0|integer|NO|
 
 ### Data returned
 
