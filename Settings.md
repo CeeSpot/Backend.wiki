@@ -48,6 +48,7 @@ API_URL/api/settings/toggleblog
 ```
 
 ### Data returned
+
 No token provided
 ```
 {
@@ -67,6 +68,10 @@ Invalid token provided
 Not sufficient access to the system
 ```
 {
+    "success": false,
+    "authorised": false
+}
+```
 When blogs get failed to updated
 ```
 {
