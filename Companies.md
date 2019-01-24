@@ -141,6 +141,11 @@ URL
 ```
 API_URL/api/companies/me
 ```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
 
 ### Data returned
 
@@ -236,5 +241,86 @@ Got profile
         }
     ],
     "type": 2
+}
+```
+
+***
+
+## Update company account
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/companies/update
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Body
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| email      | example@me.com | string| YES|
+| Name| Ceespot|string|YES|
+| Country| Venezuela|string|YES|
+| City| Caracas|string|YES|
+| Address| Calle Del Topo 75|string|YES|
+| Zipcode| 7127123 |string|YES|
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "You are not authorised to update this account"
+}
+```
+When something goes wrong getting the company:
+```
+{
+    "success": false,
+    "data": "Failed to authenticate company"
+}
+```
+When the company doesnt exist
+```
+{
+    "success": false,
+    "data": "Username and password do not match"
+}
+```
+When you updated the company as a logged in company
+```
+{
+    "success": false,
+    "token": YOUR_API_TOKEN
+}
+```
+When you updated the company as an admin
+```
+{
+    "success": false,
+    "data": "Successfully updated this companies's information"
 }
 ```
