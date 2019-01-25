@@ -121,7 +121,14 @@ Body
 
 |Key|Value|Type|OPTIONAL|
 |-------------|:-------------:|:-----:|----:|
-|tag|description of tag|string|NO|
+|description|description of tag|string|NO|
+
+Send as
+```
+tag: {
+    description: "adds"
+}
+```
 
 ### Data returned
 
@@ -197,7 +204,29 @@ Body
 
 |Key|Value|Type|OPTIONAL|
 |-------------|:-------------:|:-----:|----:|
+|id|id of tag|integer|NO|
 |tag|description of tag|string|NO|
+
+Send as
+```
+tag: {
+    id: 1
+    description: "Blabie"
+}
+```
+
+Body 
+
+|Key|Value|Type|OPTIONAL|
+|-------------|:-------------:|:-----:|----:|
+|id|id of tag|integer|NO|
+
+Send as
+```
+tag: {
+    id: 1
+}
+```
 
 ### Data returned
 
