@@ -122,7 +122,7 @@ Successfully added new site
 
 ***
 
-## Add social media sites for resource (user, companies and event)
+## Change social media sites for resource (user, companies and event)
 
 Method
 ```
