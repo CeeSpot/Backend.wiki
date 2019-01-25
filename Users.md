@@ -370,3 +370,112 @@ Updated user (admin)
     "token": "Successfully updated this user's information"
 }
 ```
+
+***
+
+## Update user companies
+
+Method
+```
+POST
+```
+URL
+```
+API_URL/api/users/companies
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Failed to insert and update and delete user company roles 
+```
+{
+    "success": true,
+    "data": "Successfully updated the company roles of your user account"
+}
+```
+Failed to delete company roles but successfully inserted/updated the user companies roles
+```
+{
+    "success": false,
+    "data": "Failed to delete company roles but succesfully updated of your user account"
+}
+```
+Failed to insert/update user company roles but successfully deleted them
+```
+{
+    "success": false,
+    "data": "Failed to update/insert the company roles of your user account but successfully deleted any."
+}
+```
+Failed to insert/update/delete company roles of user account
+```
+{
+    "success": false,
+    "data": "Failed to insert/update/delete company roles of your user account."
+}
+```
+
+***
+
+## Update user tags
+
+Method
+```
+POST
+```
+URL
+```
+API_URL/api/users/tags
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Successfully updated user tags
+```
+{
+    "success": true,
+    "data": "Successfully updated your user account"
+}
+```
