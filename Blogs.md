@@ -384,6 +384,14 @@ Failed to delete blog
     "authorised": true
 }
 ```
+Failed to delete blog tags
+```
+{
+    "success": false,
+    "data": "Failed to delete blog tags",
+    "authorised": true
+}
+```
 Deleted blog
 ```
 {
