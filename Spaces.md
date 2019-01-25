@@ -208,3 +208,428 @@ Added booking
     "authorised": true
 }
 ```
+
+***
+
+## Add space
+
+Method
+```
+POST
+```
+URL
+```
+API_URL/api/spaces/add
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| title| title of space|string|NO|
+| description| descr of space|string|NO|
+| short_description| short descr of space|string|NO|
+| capacity| capacity of space|string|NO|
+| costs| costs of space|string|NO|
+| targets| targets of space|string|NO|
+| facilities| facilities of space|string|NO|
+
+Send as
+```
+space: {
+    body
+}
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to add the space
+```
+{
+    "success": false,
+    "data": "Failed to add space.",
+    "authorised": true
+}
+```
+Added space
+```
+{
+    "success": true,
+    "data": QUERY_RETURN,
+    "authorised": true
+}
+```
+
+***
+
+## Update space
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/spaces/update
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| id| id of space|integer|NO|
+| title| title of space|string|NO|
+| description| descr of space|string|NO|
+| short_description| short descr of space|string|NO|
+| capacity| capacity of space|string|NO|
+| costs| costs of space|string|NO|
+| targets| targets of space|string|NO|
+| facilities| facilities of space|string|NO|
+
+Send as
+```
+space: {
+    body
+}
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to update the spaces
+```
+{
+    "success": false,
+    "data": "Failed to update space.",
+    "authorised": true
+}
+```
+Updated space
+```
+{
+    "success": true,
+    "data": QUERY_RETURN,
+    "authorised": true
+}
+```
+
+***
+
+## Delete space
+
+Method
+```
+DELETE
+```
+URL
+```
+API_URL/api/spaces/delete
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| space_id| id of space|integer|NO|
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to delete the space
+```
+{
+    "success": false,
+    "data": "Failed to delete space.",
+    "authorised": true
+}
+```
+Deleted space
+```
+{
+    "success": true,
+    "data": QUERY_RETURN,
+    "authorised": true
+}
+```
+
+***
+
+## Get space requests
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/requests/spaces/requests
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| space_id| id of space|integer|NO|
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to get spaces requests
+```
+{
+    "success": false,
+    "data": "Failed to get spaces requests.",
+    "authorised": true
+}
+```
+Get spaces requests
+```
+{
+    "success": true,
+    "data": [
+        {
+            "id": 6,
+            "date": "2019-01-16T23:00:00.000Z",
+            "start": "12:29:00",
+            "end": "14:29:00",
+            "name": "zcxzc",
+            "email": "xzcxzcz",
+            "space_id": 7,
+            "phone": "xzczc",
+            "member_id": null,
+            "approved": 0,
+            "space_title": "Groene kamer"
+        },
+        {
+            "id": 10,
+            "date": "2019-01-19T23:00:00.000Z",
+            "start": "16:29:00",
+            "end": "18:29:00",
+            "name": "Albertwer Einstein",
+            "email": "123password@pass.com",
+            "space_id": 7,
+            "phone": "43574634",
+            "member_id": null,
+            "approved": 0,
+            "space_title": "Blauwe kamerrr"
+        },
+        {
+            "id": 16,
+            "date": "2019-01-30T23:00:00.000Z",
+            "start": "16:30:00",
+            "end": "21:00:00",
+            "name": "Atsumi Sato",
+            "email": "atsumi@ceecee.community",
+            "space_id": 7,
+            "phone": "0640656929",
+            "member_id": null,
+            "approved": 0,
+            "space_title": "Blauwe kamerrr"
+        }
+    ],
+    "authorised": true
+}
+```
+
+***
+
+## Update space state
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/requests/spaces/state
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| id| id of reservation|integer|NO|
+| approved| 1 or 0|integer|NO|
+
+Send as
+```
+reservation: {
+    body
+}
+```
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to update space reservation
+```
+{
+    "success": false,
+    "data": "Failed to update space reservation.",
+    "authorised": true
+}
+```
+Updated space reservation
+```
+{
+    "success": true,
+    "data": QUERY_RETURN,
+    "authorised": true
+}
+```
