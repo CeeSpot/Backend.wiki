@@ -691,3 +691,21 @@ Failed to get events
     "data": "Failed to get events.
 }
 ```
+
+```
+No token provided:
+```
+{
+    "success": false,
+    "auth": false,
+    "data": "No token provided."
+}
+```
+Failed to authenticate:
+```
+{
+    "success": false,
+    "auth": false,
+    "data": "Failed to authenticate token."
+}
+```
