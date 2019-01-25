@@ -1,4 +1,4 @@
-## Getting a list of all events
+## Getting a list of all events when not authenticated
 
 METHOD
 ```
@@ -15,14 +15,20 @@ When everything goes right:
 ```
 {
     "success": true,
-    "message": [
+    "data": [
         {
             "id": 1,
             "title": "Test",
             "description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.",
             "start": "2018-12-12T08:00:00.000Z",
             "end": "2018-12-12T12:00:00.000Z",
-            "picture": null
+            "picture": null,
+            "location_name": "ertbrt",
+            "show_attendees": 1,
+            "location_address": "bretbsv",
+            "location_postalcode": "brss",
+            "location_city": "bsrb",
+            "approved": 1 
         },
         {
              another event object, and so on
@@ -30,13 +36,15 @@ When everything goes right:
     ]
 }
 ```
-When something goes wrong:
+Failed to get events
 ```
 {
     "success": false,
-    "message": "Something went wrong"
+    "data": "Failed to get events.
 }
 ```
+
+***
 
 ## Getting a list of all events when authenticated
 
@@ -58,7 +66,7 @@ When everything goes right:
 ```
 {
     "success": true,
-    "message": [
+    "data": [
         {
             "id": 1,
             "title": "Test",
@@ -67,7 +75,13 @@ When everything goes right:
             "end": "2018-12-12T12:00:00.000Z",
             "picture": null,
             "color": "#00FF00",
-            "attend": true
+            "attend": true,
+            "location_name": "ertbrt",
+            "show_attendees": 1,
+            "location_address": "bretbsv",
+            "location_postalcode": "brss",
+            "location_city": "bsrb",
+            "approved": 1 
         },
         {
              another event object, and so on
@@ -75,13 +89,72 @@ When everything goes right:
     ]
 }
 ```
-When something goes wrong:
+Failed to get events
 ```
 {
     "success": false,
-    "message": "Something went wrong"
+    "data": "Failed to get events.
 }
 ```
+Failed to get user events
+```
+{
+    "success": false,
+    "data": "Failed to get user events.
+}
+```
+
+***
+
+## Get upcoming events
+
+METHOD
+```
+GET
+```
+URL
+```
+API_URL/api/events/upcoming
+```
+
+### Data returned
+
+When everything goes right:
+```
+{
+    "success": true,
+    "data": [
+        {
+            "id": 24,
+            "title": "Prakkielicious",
+            "category": "Hackathon",
+            "description": "Dikke vette party op de 4e geak",
+            "small_description": "Hoppaaaa",
+            "start": "2019-02-01T11:47:00.000Z",
+            "end": "2019-02-01T13:47:00.000Z",
+            "picture": null,
+            "location_name": "Saxion",
+            "show_attendees": 1,
+            "location_address": "Trompstraat 44",
+            "location_postalcode": "7514KJ",
+            "location_city": "Enschede",
+            "approved": 1
+        },
+        {
+             another event object, and so on
+        }
+    ]
+}
+```
+Failed to get events
+```
+{
+    "success": false,
+    "data": "Failed to get events.
+}
+```
+
+***
 
 ## Add a user to a event
 
@@ -100,45 +173,38 @@ x-access-token: YOUR_JWT_TOKEN_IN_STRING_FORMAT
 
 ### Data returned
 
-When everything goes right:
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Successfully added user to event
 ```
 {
     "success": true,
-    "message": {
-        "fieldCount": 0,
-        "affectedRows": 1,
-        "insertId": 42,
-        "serverStatus": 2,
-        "warningCount": 0,
-        "message": "",
-        "protocol41": true,
-        "changedRows": 0
-    }
+    "data": QUERY_RETURN
 }
 ```
-No token provided:
+Failed to assign user to event
 ```
 {
     "success": false,
-    "auth": false,
-    "message": "No token provided."
+    "data": "Failed to assign you to this event!"
 }
 ```
-Failed to authenticate:
-```
-{
-    "success": false,
-    "auth": false,
-    "message": "Failed to authenticate token."
-}
-```
-When something goes wrong:
-```
-{
-    "success": false,
-    "message": "Failed to assign you to this event!"
-}
-```
+
+***
 
 ## Delete a user from a event
 
@@ -161,7 +227,7 @@ When everything goes right:
 ```
 {
     "success": true,
-    "message": "Successfully removed from the event"
+    "data": "Successfully removed from the event"
 }
 ```
 No token provided:
@@ -169,7 +235,7 @@ No token provided:
 {
     "success": false,
     "auth": false,
-    "message": "No token provided."
+    "data": "No token provided."
 }
 ```
 Failed to authenticate:
@@ -177,16 +243,18 @@ Failed to authenticate:
 {
     "success": false,
     "auth": false,
-    "message": "Failed to authenticate token."
+    "data": "Failed to authenticate token."
 }
 ```
-When something goes wrong:
+Failed to remove from event
 ```
 {
     "success": true,
     "message": "Failed to remove from the event"
 }
 ```
+
+***
 
 ## Add a new event
 
@@ -198,6 +266,16 @@ URL
 ```
 API_URL/api/events/add
 ```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
 BODY
 
 | Key| Value| Type | OPTIONAL |
@@ -212,34 +290,57 @@ BODY
 | location_postalcode | 1234 AB|string|NO|
 | location_number | 5|string|NO|
 | location_city| Enschede |string|NO|
-| id| 4|int|NO|
+
+Send as
+```
+event: {
+    body
+}
+```
 
 ### Data returned
 
-When everything goes right:
+No token provided
 ```
 {
-        "fieldCount": 0,
-        "affectedRows": 1,
-        "insertId": 42,
-        "serverStatus": 2,
-        "warningCount": 0,
-        "message": "",
-        "protocol41": true,
-        "changedRows": 0
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
 }
 ```
-When something goes wrong:
+Invalid token provided
 ```
 {
-    "code": "ER_BAD_NULL_ERROR",
-    "errno": 1048,
-    "sqlMessage": "Column 'title' cannot be null",
-    "sqlState": "23000",
-    "index": 0,
-    "sql": "INSERT INTO events SET `title` = NULL, `description` = NULL, `start` = NULL, `end` = NULL"
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
 }
 ```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to add event
+```
+{
+    "success": true,
+    "authorised:": true,
+    "data": "Failed to add event"
+}
+```
+Successfully inserted event
+```
+{
+    "success": true,
+    "authorised:": true,
+    "data": "Successfully added your event"
+}
+```
+
+***
 
 ## Delete a event
 
@@ -251,35 +352,65 @@ URL
 ```
 API_URL/api/events/delete
 ```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| event_id| ID_TO_REMOVE | integer| NO |
 
 ### Data returned
 
-When everything goes right:
+No token provided
 ```
 {
-        "fieldCount": 0,
-        "affectedRows": 1,
-        "insertId": 42,
-        "serverStatus": 2,
-        "warningCount": 0,
-        "message": "",
-        "protocol41": true,
-        "changedRows": 0
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
 }
 ```
-When something goes wrong:
+Invalid token provided
 ```
 {
-    "fieldCount": 0,
-    "affectedRows": 0,
-    "insertId": 0,
-    "serverStatus": 2,
-    "warningCount": 0,
-    "message": "",
-    "protocol41": true,
-    "changedRows": 0
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
 }
 ```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to delete the event
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to remove the event"
+}
+```
+Successfully removed the event
+```
+{
+    "success": false,
+    "authorised": false,
+    "event_id": REMOVED EVENT ID
+}
+```
+
+***
 
 ## Update Event
 
@@ -294,7 +425,13 @@ API_URL/api/events/update
 Headers
 ```
 Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
 ```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
 BODY
 
 | Key| Value| Type | OPTIONAL |
@@ -311,23 +448,56 @@ BODY
 | location_city| Enschede |string|NO|
 | id| 4|int|NO|
 
+Send as
+```
+event: {
+    body
+}
+```
+
 ### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
 When a event is successfully updated:
 ```
 {
     "success": true,
-    "message": "Successfully updated event."
+    "data": "Successfully updated event."
 }
 ```
 When anything else goes wrong
 ```
 {
     "success": false,
-    "message": "Failed to update event."
+    "data": "Failed to update event."
 }
 ```
 
-## Getting a list of one event
+***
+
+## Getting one event
 
 METHOD
 ```
@@ -344,7 +514,7 @@ When everything goes right:
 ```
 {
     "success": true,
-    "message": {
+    "data": {
         "id": 11,
         "title": "Mijn event2",
         "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc a imperdiet nunc, in viverra sapien. Duis vestibulum erat sit amet lobortis finibus. Etiam tristique arcu quis mauris commodo, id malesuada lorem dictum. Suspendisse eget orci ipsum. Nullam nec bibendum erat, at posuere mi. Cras blandit suscipit vestibulum.Nunc a imperdiet nunc, in viverra sapien. Duis vestibulum erat sit amet lobortis finibus.",
@@ -375,6 +545,6 @@ When something goes wrong:
 ```
 {
     "success": false,
-    "message": "Failed to get event"
+    "data": "Failed to get event"
 }
 ```
