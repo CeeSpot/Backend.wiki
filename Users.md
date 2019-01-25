@@ -389,6 +389,28 @@ Content-Type: application/x-www-form-urlencoded,
 x-access-token: YOUR_API_TOKEN
 ```
 
+Body
+```
+{
+    "companies": [
+        {
+            "id":-1,
+            "company_id":0,
+            "role":"Programmer"
+        }
+    ],
+    "deleted": [
+        {
+            "id":18,
+            "company_id":0,
+            "name":"The CeeSpot",
+            "description":null,
+            "role":"Junior deve"
+         }
+    ]
+}
+```
+
 ### Data returned
 
 No token provided
@@ -453,6 +475,30 @@ Headers
 Content-Type: application/x-www-form-urlencoded,
 x-access-token: YOUR_API_TOKEN
 ```
+
+Body
+```
+{
+    "user_tags":[
+        {
+            "id":-1,
+            "tag_id":5,
+            "description":"HTML5"
+        }
+    ],
+    "deleted":[
+        {
+            "id":27,
+            "tag_id":2,
+            "description":"JavaScript"
+        },
+        {
+            "id":24,
+            "tag_id":1,
+            "description":"PHP"
+        }
+    ]
+}
 
 ### Data returned
 
