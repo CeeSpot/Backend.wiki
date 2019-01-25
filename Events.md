@@ -726,7 +726,7 @@ x-access-token: YOUR_API_TOKEN
 Prerequisite
 ```
 Your logged in user must be of type ADMIN
-``
+```
 
 ### Data returned
 
