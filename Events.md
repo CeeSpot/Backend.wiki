@@ -639,3 +639,76 @@ When something goes wrong:
     "data": "Failed to get event"
 }
 ```
+
+## Getting a list of all event requests when authenticated as admin
+
+METHOD
+```
+GET
+```
+URL
+```
+API_URL/api/events/requests
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+
+### Data returned
+
+When everything goes right:
+```
+{
+    "success": true,
+    "data": [
+        {
+            "id": 1,
+            "title": "Test",
+            "description": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.",
+            "start": "2018-12-12T08:00:00.000Z",
+            "end": "2018-12-12T12:00:00.000Z",
+            "picture": null,
+            "location_name": "ertbrt",
+            "show_attendees": 1,
+            "location_address": "bretbsv",
+            "location_postalcode": "brss",
+            "location_city": "bsrb",
+            "approved": 1 
+        },
+        {
+             another event object, and so on
+        }
+    ]
+}
+```
+Failed to get events
+```
+{
+    "success": false,
+    "data": "Failed to get events.
+}
+```
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
