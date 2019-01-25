@@ -10,6 +10,7 @@ API_URL/api/tags/users
 ```
 
 ### Data returned
+
 Failed to get user tags
 ```
 {
@@ -52,6 +53,7 @@ API_URL/api/tags/companies
 ```
 
 ### Data returned
+
 Failed to get company tags
 ```
 {
@@ -85,7 +87,8 @@ Got company tags
             "description": "Community Hub"
         }
     ]
-}```
+}
+```
 
 ***
 
