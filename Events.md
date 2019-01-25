@@ -682,33 +682,11 @@ When everything goes right:
     ]
 }
 ```
+
 Failed to get events
 ```
 {
     "success": false,
     "data": "Failed to get events.
-}
-```
-No token provided
-```
-{
-    "success": false,
-    "authorised": false,
-    "data": "No token provided."
-}
-```
-Invalid token provided
-```
-{
-    "success": false,
-    "authorised": false,
-    "data": "Failed to authenticate token."
-}
-```
-Not sufficient access to the system
-```
-{
-    "success": false,
-    "authorised": false
 }
 ```
