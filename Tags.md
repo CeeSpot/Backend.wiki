@@ -215,18 +215,6 @@ tag: {
 }
 ```
 
-Body 
-
-|Key|Value|Type|OPTIONAL|
-|-------------|:-------------:|:-----:|----:|
-|id|id of tag|integer|NO|
-
-Send as
-```
-tag: {
-    id: 1
-}
-```
 
 ### Data returned
 
@@ -295,11 +283,18 @@ Prerequisite
 Your logged in user must be of type ADMIN
 ```
 
-Body
+Body 
 
 |Key|Value|Type|OPTIONAL|
 |-------------|:-------------:|:-----:|----:|
-|tag|description of tag|string|NO|
+|id|id of tag|integer|NO|
+
+Send as
+```
+tag: {
+    id: 1
+}
+```
 
 ### Data returned
 
