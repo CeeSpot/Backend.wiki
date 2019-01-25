@@ -156,6 +156,97 @@ Failed to get events
 
 ***
 
+## Get event categories
+
+METHOD
+```
+GET
+```
+URL
+```
+API_URL/api/events/categories
+```
+
+### Data returned
+
+When everything goes right:
+```
+{
+    "success": true,
+    "data": [
+        {
+            "ID": 2,
+            "text": "Hackathon",
+            "value": "Hackathon"
+        },
+        {
+            "ID": 1,
+            "text": "Network",
+            "value": "Network"
+        }
+    ]
+}
+```
+Failed to get event categories
+```
+{
+    "success": false,
+    "data": "Failed to get event categories".
+}
+```
+
+***
+
+## Get all events ical export
+
+METHOD
+```
+GET
+```
+URL
+```
+API_URL/api/ical/events
+```
+
+### Data returned
+
+When everything goes right:
+```
+A file should start downloading
+```
+Failed to create ical export
+```
+status: 400
+data: 'failed to get ical'
+```
+
+***
+
+## Get event ical export
+
+METHOD
+```
+GET
+```
+URL
+```
+API_URL/api/ical/events/:event_id
+```
+
+### Data returned
+
+When everything goes right:
+```
+A file should start downloading
+```
+Failed to create ical export
+```
+status: 400
+data: 'failed to get ical'
+```
+
+***
+
 ## Add a user to a event
 
 METHOD
