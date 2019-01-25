@@ -654,6 +654,7 @@ Headers
 ```
 Content-Type: application/x-www-form-urlencoded
 x-access-token: YOUR_JSON_WEBTOKEN
+```
 
 ### Data returned
 
