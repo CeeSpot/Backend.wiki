@@ -137,8 +137,8 @@ Body
 |Key|Value|Type|OPTIONAL|
 |-------------|:-------------:|:-----:|----:|
 |key|text key of the text|string|NO|
-|value_nl| value of the text in dutch|string|YES|
-|value_en|value of the text in English|string|YES|
+|value_nl| value of the text in dutch|string|NO|
+|value_en|value of the text in English|string|NO|
 
 ### Data returned
 
