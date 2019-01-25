@@ -100,7 +100,7 @@ POST
 ```
 URL
 ```
-API_URL/api/tags/:id
+API_URL/api/tags/add/:id
 
 id:
 0 = blogs
@@ -162,6 +162,154 @@ Successfully added tag
 {
     "success": true,
     "data": QUERY_RETURN,
+    "authorised": true
+}
+```
+
+***
+
+## Update tags
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/tags/edit/:id
+
+id:
+0 = blogs
+1 = users
+2 = companies
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
+Body
+
+|Key|Value|Type|OPTIONAL|
+|-------------|:-------------:|:-----:|----:|
+|tag|description of tag|string|NO|
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to edit tag
+```
+{
+    "success": false,
+    "data": "Failed to change tag,
+    "authorised": true
+}
+```
+Successfully added tag
+```
+{
+    "success": true,
+    "data": "Successfully changed tag,
+    "authorised": true
+}
+```
+
+## Delete tags
+
+Method
+```
+DELETE
+```
+URL
+```
+API_URL/api/tags/delete/:id
+
+id:
+0 = blogs
+1 = users
+2 = companies
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+```
+
+Body
+
+|Key|Value|Type|OPTIONAL|
+|-------------|:-------------:|:-----:|----:|
+|tag|description of tag|string|NO|
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to delete tag
+```
+{
+    "success": false,
+    "data": "Failed to delete tag,
+    "authorised": true
+}
+```
+Successfully deleted tag
+```
+{
+    "success": true,
+    "data": "Successfully deleted tag,
     "authorised": true
 }
 ```
