@@ -162,21 +162,20 @@ Not sufficient access to the system
 ```
 {
     "success": false,
-    "authorised": false,
-    "data": "You are not authorised to update this account"
+    "authorised": false
 }
 ```
 Failed to edit text
 ```
 {
-    "success": false
+    "success": false,
     "data": "Something went wrong"
 }
 ```
 Successfully edited text
 ```
 {
-    "success": true
+    "success": true,
     "data": QUERY_RETURN
 }
 ```
