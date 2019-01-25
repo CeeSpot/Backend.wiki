@@ -706,3 +706,66 @@ Failed to authenticate:
     "data": "Failed to authenticate token."
 }
 ```
+
+
+## Approve event
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/events/requests/state/:event_id
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded,
+x-access-token: YOUR_API_TOKEN
+```
+Prerequisite
+```
+Your logged in user must be of type ADMIN
+``
+
+### Data returned
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to update space reservation
+```
+{
+    "success": false,
+    "data": "Failed to update request state.",
+    "authorised": true
+}
+```
+Updated space reservation
+```
+{
+    "success": true,
+    "data": "Successfully updated request state.",
+    "authorised": true
+}
+```
