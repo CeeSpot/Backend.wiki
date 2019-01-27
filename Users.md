@@ -541,7 +541,7 @@ Body
 {
     email: "test@test.com"
 }
-
+```
 ### Data returned
 
 Success
@@ -576,7 +576,7 @@ Body
     recoveryString: "loremipsum"
 
 }
-
+```
 ### Data returned
 
 Success
