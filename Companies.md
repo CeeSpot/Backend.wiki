@@ -334,3 +334,71 @@ When you updated the company as an admin
     "data": "Successfully updated this companies's information"
 }
 ```
+## Send recovery mail
+
+Method
+```
+POST
+```
+URL
+```
+API_URL/api/user/recovery
+```
+
+Body
+```
+{
+    email: "test@test.com"
+}
+```
+### Data returned
+
+Success
+```
+{
+    success: true,
+    data: 'Successfully send recovery mail!'
+}
+```
+Wrong email
+```
+{
+    success: false,
+    data: 'No user found with this email!'
+}
+```
+## Edit recovery password
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/user/recovery
+```
+
+Body
+```
+{
+    newPassword: "test",
+    recoveryString: "loremipsum"
+
+}
+```
+### Data returned
+
+Success
+```
+{
+    success: true,
+    data: 'Successfully changed password!'
+}
+```
+Wrong email
+```
+{
+    success: false,
+    data: 'No account recovery found!'
+}
+```
