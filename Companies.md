@@ -342,7 +342,7 @@ POST
 ```
 URL
 ```
-API_URL/api/user/recovery
+API_URL/api/company/recovery
 ```
 
 Body
@@ -375,7 +375,7 @@ PUT
 ```
 URL
 ```
-API_URL/api/user/recovery
+API_URL/api/company/recovery
 ```
 
 Body
