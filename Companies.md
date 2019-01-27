@@ -364,7 +364,7 @@ Wrong email
 ```
 {
     success: false,
-    data: 'No user found with this email!'
+    data: 'No company found with this email!'
 }
 ```
 ## Edit recovery password
