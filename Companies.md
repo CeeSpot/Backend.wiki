@@ -399,6 +399,6 @@ Wrong email
 ```
 {
     success: false,
-    data: 'No account recovery found!'
+    data: 'No company recovery found!'
 }
 ```
