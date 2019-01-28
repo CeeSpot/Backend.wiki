@@ -559,3 +559,160 @@ When a user can't make a company page
     "authorised": true
 }
 ```
+
+***
+
+## Get user roles
+
+Method
+```
+GET
+```
+URL
+```
+API_URL/api/auth/users/roles
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Prerequesite
+```
+Your logged in user must be at least of type ADMIN
+```
+
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to get roles
+```
+{
+    "success": false,
+    "authorised": true
+    "data": "Something went wrong getting user roles"
+}
+```
+Got roles
+```
+{
+    "success": true,
+    "authorised": true,
+    "data": [
+        {
+            "id": 1000,
+            "name": "guest user"
+        },
+        {
+            "id": 2000,
+            "name": "fellow"
+        },
+        {
+            "id": 3000,
+            "name": "partner"
+        },
+        {
+            "id": 4000,
+            "name": "standard user"
+        },
+        {
+            "id": 5000,
+            "name": "admin"
+        }
+    ]
+}
+```
+
+***
+
+## Update
+
+Method
+```
+PUT
+```
+URL
+```
+API_URL/api/auth/users/roles
+```
+Headers
+```
+Content-Type: application/x-www-form-urlencoded
+x-access-token: YOUR_JSON_WEBTOKEN
+```
+Prerequesite
+```
+Your logged in user must be at least of type ADMIN
+```
+Body
+
+| Key| Value| Type | OPTIONAL |
+| ------------- |:-------------:| :-----:|----:|
+| id| USER_ID_HERE| integer| NO |
+| role| role provided by get roles|integer|NO|
+
+Send as 
+```
+data: {
+    body
+}
+```
+No token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "No token provided."
+}
+```
+Invalid token provided
+```
+{
+    "success": false,
+    "authorised": false,
+    "data": "Failed to authenticate token."
+}
+```
+Not sufficient access to the system
+```
+{
+    "success": false,
+    "authorised": false
+}
+```
+Failed to update roles
+```
+{
+    "success": false,
+    "authorised": true
+    "data": "Something went wrong updating the user role"
+}
+```
+Updated role
+```
+{
+    "success": true,
+    "authorised": true,
+    "data": "Successfully updated user role"
+}
+```
